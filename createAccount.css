@@ -400,3 +400,12 @@ nav ul li a{
             }
 
         }
+
+         @media (max-width: 650px) {
+            .benefits{
+                display: none;
+            }
+            .branding-bottom{
+                display: none;
+            }
+         }

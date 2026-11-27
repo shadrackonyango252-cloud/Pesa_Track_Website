@@ -1,6 +1,4 @@
 const log = document.querySelector("#log")
-const backHome = document.querySelector("#backHome")
-console.log(backHome)
 const getStarted = document.querySelector("#getStarted")
 
 if (log){
@@ -9,15 +7,9 @@ log.addEventListener("click", function (){
 })
 }
 
-if(backHome){
-backHome.addEventListener("click", function (){
-    window.location.href = "home.html"
-})
-}
-
 if(getStarted){
 getStarted.addEventListener("click", function (){
-    window.location.href = "login.html"
+    window.location.href = "createAccount.html"
 })
 }
 // SELECT HTML ELEMENTS
@@ -67,4 +59,77 @@ navLinks.forEach(link => {
 
     });
 
+});
+
+// Selecting HTML elements
+
+const addExpenseLink = document.getElementById("addExpenseLink");
+
+const expenseModal = document.getElementById("expenseModal");
+
+const closeModal = document.getElementById("closeModal");
+
+const cancelModal = document.getElementById("cancelModal");
+
+
+// Open Modal
+
+addExpenseLink.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    expenseModal.classList.add("active");
+
+});
+
+
+// Close Modal using X button
+
+closeModal.addEventListener("click", function() {
+
+    expenseModal.classList.remove("active");
+
+});
+
+
+// Close Modal using Cancel button
+
+cancelModal.addEventListener("click", function() {
+
+    expenseModal.classList.remove("active");
+
+});
+// ADD INCOME ELEMENTS
+
+const addIncomeLink = document.getElementById("addIncomeLink");
+
+const incomeModal = document.getElementById("incomeModal");
+
+const incomeForm = document.getElementById("incomeForm");
+
+const closeIncome = document.getElementById("closeIncome");
+
+const cancelIncome = document.getElementById("cancelIncome");
+
+
+// OPEN INCOME MODAL
+
+addIncomeLink.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    incomeModal.classList.add("active");
+
+});
+
+
+// CLOSE INCOME MODAL
+
+closeIncome.addEventListener("click", function() {
+
+    incomeModal.classList.remove("active");
+
+});
+cancelIncome.addEventListener("click", function() {
+    incomeModal.classList.remove("active");
 });

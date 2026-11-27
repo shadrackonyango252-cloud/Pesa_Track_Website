@@ -2096,4 +2096,397 @@ select {
         margin-left: 150px;
         cursor: pointer;
      }
+    
+}
+ /* Modal Overlay */
+.modal-overlay {
+    display: none;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.6);
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+
+    padding: 20px;
+}
+
+
+/* Show Modal */
+.modal-overlay.active {
+    display: flex;
+}
+
+
+/* Modal Content */
+.modal-content {
+    background: white;
+
+    width: 100%;
+    max-width: 520px;
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+
+/* Modal Header */
+.modal-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+
+.modal-header h2 {
+    font-size: 22px;
+}
+
+
+#closeModal {
+    border: none;
+    background: none;
+
+    font-size: 28px;
+
+    cursor: pointer;
+}
+
+
+/* Form Groups */
+.form-group {
+    display: flex;
+    flex-direction: column;
+
+    margin-bottom: 15px;
+
+    gap: 7px;
+}
+
+
+.form-group label {
+    font-weight: 600;
+}
+
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 6px;
+
+    outline: none;
+
+    font-size: 14px;
+}
+
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+
+/* Modal Buttons */
+.modal-buttons {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+
+.modal-buttons button {
+    padding: 11px 18px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+
+/* Mobile Responsiveness */
+@media (max-width: 480px) {
+
+    .modal-content {
+        padding: 18px;
+    }
+
+    .modal-buttons {
+        flex-direction: column;
+    }
+
+    .modal-buttons button {
+        width: 100%;
+    }
+
+}
+/* BOTH MODALS */
+
+.modal-overlay {
+    display: none;
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.6);
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+
+    padding: 20px;
+}
+
+
+/* DISPLAY MODAL */
+
+.modal-overlay.active {
+    display: flex;
+}
+
+
+/* MODAL CONTENT */
+
+.modal-content {
+
+    background: white;
+
+    width: 100%;
+    max-width: 520px;
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+}
+
+
+/* HEADER */
+
+.modal-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+
+.modal-header h2 {
+
+    font-size: 22px;
+
+    color: #030247;
+}
+
+
+.close-modal {
+
+    background: none;
+
+    border: none;
+
+    font-size: 28px;
+
+    cursor: pointer;
+}
+
+
+/* FORM GROUPS */
+
+.form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+    margin-bottom: 15px;
+}
+
+
+.form-group label {
+
+    font-weight: 600;
+}
+
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 6px;
+
+    outline: none;
+
+    font-size: 14px;
+}
+
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+
+    border-color: #030247;
+}
+
+
+.form-group textarea {
+
+    resize: vertical;
+
+    min-height: 80px;
+}
+
+
+/* BUTTONS */
+
+.modal-buttons {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+
+.modal-buttons button {
+
+    padding: 11px 18px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    font-weight: 600;
+}
+
+
+/* CANCEL BUTTON */
+
+#cancelExpense,
+#cancelIncome {
+
+    background: #eee;
+
+    color: #333;
+}
+
+
+/* SAVE BUTTONS */
+
+.modal-buttons button[type="submit"] {
+
+    background: #030247;
+
+    color: white;
+}
+
+
+/* SUCCESS NOTIFICATION */
+
+.toast {
+
+    position: fixed;
+
+    top: 25px;
+
+    right: 25px;
+
+    background: #11a825;
+
+    color: white;
+
+    padding: 15px 22px;
+
+    border-radius: 8px;
+
+    z-index: 2000;
+
+    display: none;
+}
+
+
+.toast.show {
+
+    display: block;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+
+    .modal-content {
+
+        padding: 18px;
+
+    }
+
+    .modal-buttons {
+
+        flex-direction: column;
+
+    }
+
+    .modal-buttons button {
+
+        width: 100%;
+    }
+}
+@media(min-width: 650px){
+    .menu-toggle{
+        display: none;
+    }
 }

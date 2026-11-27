@@ -6,12 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>PesaTrack | User Dashboard</title>
-
-    <!-- Font Awesome Icons -->
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
-    >
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
     <!-- Dashboard CSS -->
    <link rel="stylesheet" href="dashboard.css">
@@ -83,12 +78,12 @@
                         </a>
                     </li>
 
-                    <li>
+                    <!-- <li>
                         <a href="#add-expense">
                             <i class="fa-solid fa-circle-plus"></i>
                             <span>Add Expense</span>
                         </a>
-                    </li>
+                    </li> -->
 
                     <li>
                         <a href="#budgets">
@@ -203,12 +198,13 @@
         <!-- Quick Action Buttons -->
         <div class="quick-actions">
 
-            <a href="add-expense.html" class="action-button add-expense-button">
+            <a href="add-expense.html" class="action-button add-expense-button"  id="addExpenseLink">
                 <i class="fa-solid fa-plus"></i>
                 <span>Add Expense</span>
             </a>
 
-            <a href="add-income.html" class="action-button add-income-button">
+            <a href="add-income.html" class="action-button add-income-button"
+             id="addIncomeLink">
                 <i class="fa-solid fa-plus"></i>
                 <span>Add Income</span>
             </a>
@@ -1002,8 +998,7 @@
         </main>
 
     </div>
-
-  <script src="script.js"></script>
+    
   <footer class="footer">
 
         <p>
@@ -1011,56 +1006,246 @@
         </p>
 
     </footer>
-      <script>
-  
-  
-let menuToggle = document.getElementById("menuToggle");
-let headerMenu = document.getElementById("headerMenu");
+
+<!-- Add Expense Modal -->
+<div class="modal-overlay" id="expenseModal">
+
+    <div class="modal-content">
+
+        <!-- Modal Header -->
+        <div class="modal-header">
+
+            <h2>Add Expense</h2>
+
+            <button id="closeModal">
+                &times;
+            </button>
+
+        </div>
+
+        <!-- Expense Form -->
+        <form id="expenseForm">
+
+            <div class="form-group">
+
+                <label for="expenseTitle">Expense Title</label>
+
+                <input
+                    type="text"
+                    id="expenseTitle"
+                    placeholder="e.g. Shopping"
+                    required
+                >
+
+            </div>
 
 
-// OPEN AND CLOSE MOBILE MENU
+            <div class="form-group">
 
-menuToggle.addEventListener("click", () => {
+                <label for="expenseAmount">Amount (KSh)</label>
 
-    headerMenu.classList.toggle("active");
+                <input
+                    type="number"
+                    id="expenseAmount"
+                    placeholder="Enter amount"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
 
-    let isOpen = headerMenu.classList.contains("active");
-
-    menuToggle.setAttribute("aria-expanded", isOpen);
-
-    // CHANGE HAMBURGER ICON
-
-    if (isOpen) {
-
-        menuToggle.innerHTML = '<i class="fa-solid fa-xmark"></i>';
-
-    } else {
-
-        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
-
-    }
-
-});
+            </div>
 
 
-// CLOSE MENU AFTER CLICKING A NAVIGATION LINK
+            <div class="form-group">
 
-let navLinks = document.querySelectorAll(".header-menu nav a");
+                <label for="expenseCategory">Category</label>
 
-navLinks.forEach(link => {
+                <select id="expenseCategory" required>
 
-    link.addEventListener("click", () => {
+                    <option value="">Select Category</option>
+                    <option value="Food">Food</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Education">Education</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Other">Other</option>
 
-        headerMenu.classList.remove("active");
+                </select>
 
-        menuToggle.setAttribute("aria-expanded", "false");
+            </div>
 
-        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
 
-    });
+            <div class="form-group">
 
-});
-  </script>
+                <label for="expenseDate">Date</label>
+
+                <input
+                    type="date"
+                    id="expenseDate"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="paymentMethod">Payment Method</label>
+
+                <select id="paymentMethod" required>
+
+                    <option value="">Select Payment Method</option>
+                    <option value="Cash">Cash</option>
+                    <option value="M-Pesa">M-Pesa</option>
+                    <option value="Bank">Bank</option>
+                    <option value="Card">Card</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="expenseDescription">Description</label>
+
+                <textarea
+                    id="expenseDescription"
+                    placeholder="Additional details (optional)"
+                ></textarea>
+
+            </div>
+
+
+            <!-- Modal Buttons -->
+            <div class="modal-buttons">
+
+                <button type="button" id="cancelModal">
+                    Cancel
+                </button>
+
+                <button type="submit">
+                    Save Expense
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+<!-- INCOME MODAL -->
+<div class="modal-overlay" id="incomeModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>Add Income</h2>
+
+            <button type="button" class="close-modal" id="closeIncome">
+                &times;
+            </button>
+
+        </div>
+
+
+        <form id="incomeForm">
+
+            <div class="form-group">
+
+                <label for="incomeSource">Income Source</label>
+
+                <input type="text" id="incomeSource"
+                    placeholder="e.g. Monthly Salary" required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="incomeAmount">Amount (KSh)</label>
+
+                <input type="number" id="incomeAmount"
+                    placeholder="Enter amount"
+                    min="0.01" step="0.01" required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="incomeCategory">Income Category</label>
+
+                <select id="incomeCategory" required>
+
+                    <option value="">Select Category</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Business">Business</option>
+                    <option value="Freelancing">Freelancing</option>
+                    <option value="Investments">Investments</option>
+                    <option value="Allowance">Allowance</option>
+                    <option value="Gifts">Gifts</option>
+                    <option value="Other">Other</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="incomeDate">Date Received</label>
+
+                <input type="date" id="incomeDate" required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="incomePayment">Payment Method</label>
+
+                <select id="incomePayment" required>
+
+                    <option value="">Select Payment Method</option>
+                    <option value="Cash">Cash</option>
+                    <option value="M-Pesa">M-Pesa</option>
+                    <option value="Bank">Bank</option>
+                    <option value="Card">Card</option>
+
+                </select>
+            </div>
+            <div class="form-group">
+
+                <label for="incomeDescription">Description</label>
+
+                <textarea id="incomeDescription"
+                    placeholder="Additional details"></textarea>
+
+            </div>
+
+
+            <div class="modal-buttons">
+
+                <button type="button" id="cancelIncome">
+                    Cancel
+                </button>
+
+                <button type="submit">
+                    Save Income
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+<script src="script.js"></script>
 </body>
 
 </html>

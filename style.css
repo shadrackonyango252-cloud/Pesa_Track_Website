@@ -1,3 +1,54 @@
+
+/* GENERAL THEME STYLING */
+
+body {
+
+    background-color: var(--background-color);
+
+    color: var(--text-color);
+
+    transition: background-color .3s ease, color .3s ease;
+
+}
+
+
+/* SETTINGS CARDS */
+
+.settings-card {
+
+    background-color: var(--card-color);
+
+    border: 1px solid var(--border-color);
+
+}
+
+
+/* SETTINGS HEADINGS */
+
+.settings-section h2,
+.settings-section h3 {
+
+    color: var(--text-color);
+
+}
+
+
+/* SETTINGS DESCRIPTION */
+
+.settings-section p {
+
+    color: var(--secondary-text);
+
+}
+
+
+/* SETTINGS ITEMS */
+
+.setting-item {
+
+    border-bottom: 1px solid var(--border-color);
+
+}
 *{
     margin: 0;
     padding: 0;

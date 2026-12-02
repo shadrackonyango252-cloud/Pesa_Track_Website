@@ -12,6 +12,7 @@
 
     <!-- Settings CSS -->
     <link rel="stylesheet" href="settings.css">
+   
 </head>
 
 <body>
@@ -24,10 +25,14 @@
             <h2>PesaTrack</h2>
         </div>
 
-        <div class="user-account">
-            <i class="fa-solid fa-user-circle"></i>
-            <span>Personal Account</span>
-        </div>
+       
+        <div class="personal-account">
+    <img src="images/default-profile.png"
+         alt="Profile Picture"
+         id="navbarProfilePicture">
+
+    <span>Personal Account</span>
+</div>
 
     </header>
 
@@ -42,6 +47,12 @@
 
                 <h3>Main Menu</h3>
 
+                <a href="settings.html" class="sidebar-link active">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+
                 <a href="dashboard.html" class="sidebar-link">
                     <i class="fa-solid fa-house"></i>
                     <span>Dashboard</span>
@@ -50,11 +61,6 @@
                 <a href="transactions.html" class="sidebar-link">
                     <i class="fa-solid fa-receipt"></i>
                     <span>Transactions</span>
-                </a>
-
-                <a href="settings.html" class="sidebar-link active">
-                    <i class="fa-solid fa-gear"></i>
-                    <span>Settings</span>
                 </a>
 
             </div>
@@ -278,14 +284,336 @@
 
                         <button type="button" id="deleteAccount">Delete Account</button>
                     </div>
-
+            
                 </div>
-
+              
             </section>
 
         </main>
 
     </div>
-<script src="script.js"></script>
+
+    <!-- EDIT PROFILE MODAL -->
+
+<div class="modal-overlay" id="profileModal">
+
+    <div class="modal-container">
+
+        <!-- MODAL HEADER -->
+
+        <div class="modal-header">
+
+            <h2>Edit Profile</h2>
+
+            <button type="button" id="closeProfile">&times;</button>
+
+        </div>
+
+
+        <!-- MODAL BODY -->
+
+        <div class="modal-body">
+
+            <p>Update your personal information below.</p>
+
+            <form id="profileForm">
+
+                <div class="form-group">
+
+                    <label for="fullNameInput">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="fullNameInput"
+                        name="fullName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- FORM ACTION BUTTONS -->
+
+                <div class="modal-buttons">
+
+                    <button type="button" id="cancelProfile">
+                        Cancel
+                    </button>
+
+                    <button type="submit" id="saveProfile">
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- CHANGE EMAIL MODAL -->
+
+<div class="modal-overlay" id="emailModal">
+
+    <div class="modal-container">
+
+        <!-- MODAL HEADER -->
+
+        <div class="modal-header">
+
+            <h2>Change Email Address</h2>
+
+            <button type="button" id="closeEmail">&times;</button>
+
+        </div>
+
+
+        <!-- MODAL BODY -->
+
+        <div class="modal-body">
+
+            <p>Update the email address associated with your account.</p>
+
+            <form id="emailForm">
+
+                <!-- EMAIL ADDRESS INPUT -->
+
+                <div class="form-group">
+
+                    <label for="emailInput">New Email Address</label>
+
+                    <input
+                        type="email"
+                        id="emailInput"
+                        name="email"
+                        placeholder="Enter your new email address"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- FORM BUTTONS -->
+
+                <div class="modal-buttons">
+
+                    <button type="button" id="cancelEmail">
+                        Cancel
+                    </button>
+
+                    <button type="submit" id="saveEmail">
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- PROFILE PICTURE UPLOAD -->
+
+<input
+    type="file"
+    id="profilePictureInput"
+    accept="image/*"
+    hidden
+>
+<!-- CHANGE PASSWORD MODAL -->
+
+<div class="modal-overlay" id="passwordModal">
+
+    <div class="modal-container">
+
+        <!-- MODAL HEADER -->
+        <div class="modal-header">
+
+            <h2>Change Password</h2>
+
+            <button type="button" id="closePassword">
+                &times;
+            </button>
+    
+        </div>
+
+
+        <!-- MODAL BODY -->
+        <div class="modal-body">
+
+            <p>
+                Update your password to keep your PesaTrack account secure.
+            </p>
+
+            <form id="passwordForm">
+
+                <!-- CURRENT PASSWORD -->
+                <div class="form-group">
+
+                    <label for="currentPassword">
+                        Current Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="currentPassword"
+                        placeholder="Enter current password"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- NEW PASSWORD -->
+                <div class="form-group">
+
+                    <label for="newPassword">
+                        New Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="newPassword"
+                        placeholder="Enter new password"
+                        required
+                        minlength="8"
+                    >
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+                <div class="form-group">
+
+                    <label for="confirmPassword">
+                        Confirm New Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm new password"
+                        required
+                        minlength="8"
+                    >
+
+                </div>
+
+
+                <!-- MODAL BUTTONS -->
+                <div class="modal-buttons">
+
+                    <button type="button" id="cancelPassword">
+                        Cancel
+                    </button>
+
+                    <button type="submit" id="savePassword">
+                        Update Password
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- MANAGE SESSIONS MODAL -->
+
+<div class="modal-overlay" id="sessionsModal">
+
+    <div class="modal-container">
+
+        <!-- MODAL HEADER -->
+
+        <div class="modal-header">
+
+            <h2>Account Sessions</h2>
+
+            <button type="button" id="closeSessions">
+                &times;
+            </button>
+
+        </div>
+
+
+        <!-- MODAL BODY -->
+
+        <div class="modal-body">
+
+            <p>
+                Manage devices where your account is signed in.
+            </p>
+
+
+            <!-- CURRENT SESSION -->
+
+            <div class="session-item">
+
+                <div class="session-info">
+
+                    <i class="fa-solid fa-laptop"></i>
+
+                    <div>
+                        <h3>HP Laptop</h3>
+                        <p>This Device · Current Session</p>
+                        <span class="session-status">Active now</span>
+                    </div>
+
+                </div>
+
+                <span class="current-device">Current Device</span>
+
+            </div>
+
+
+            <!-- OTHER SESSION -->
+
+            <div class="session-item">
+
+                <div class="session-info">
+
+                    <i class="fa-solid fa-mobile-screen"></i>
+
+                    <div>
+                        <h3>Android Phone</h3>
+                        <p>Last active: Yesterday</p>
+                        <span class="session-status">Active</span>
+                    </div>
+
+                </div>
+
+                <button type="button" class="logoutSession">
+                    Log Out
+                </button>
+
+            </div>
+
+
+            <!-- LOG OUT ALL OTHER DEVICES -->
+
+            <div class="session-actions">
+
+                <button type="button" id="logoutAllSessions">
+                    Log Out All Other Devices
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="settings.js"></script>
+
 </body>
 </html>

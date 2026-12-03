@@ -702,63 +702,75 @@ if (logoutAllSessions) {
     });
 
 }
-// ======================================
-// APPEARANCE SETTINGS - THEME SWITCHING
-// ======================================
+// =====================================
+// SETTINGS SIDEBAR NAVIGATION
+// =====================================
+
+const menuToggle = document.getElementById("menuToggle");
+const sidebar = document.querySelector(".sidebar");
+const menuIcon = menuToggle.querySelector("i");
 
 
-// 1. SELECT THEME ELEMENT
+// =====================================
+// OPEN AND CLOSE MENU
+// =====================================
 
-const themeSelect = document.getElementById("themeSelect");
+menuToggle.addEventListener("click", function () {
 
-const htmlElement = document.documentElement;
+    sidebar.classList.toggle("open");
 
+    const isOpen = sidebar.classList.contains("open");
 
-// 2. APPLY THE SELECTED THEME
+    menuToggle.setAttribute("aria-expanded", isOpen);
 
-function applyTheme(theme) {
+    menuIcon.classList.toggle("fa-bars", !isOpen);
+    menuIcon.classList.toggle("fa-xmark", isOpen);
 
-    htmlElement.setAttribute("data-theme", theme);
-
-    localStorage.setItem("pesaTrackTheme", theme);
-
-}
-
-
-// 3. LOAD SAVED THEME
-
-const savedTheme = localStorage.getItem("pesaTrackTheme");
-
-if (savedTheme) {
-
-    applyTheme(savedTheme);
-
-} else {
-
-    applyTheme("light");
-
-}
+});
 
 
-// 4. UPDATE DROPDOWN TO MATCH CURRENT THEME
+// =====================================
+// AUTOMATIC ACTIVE LINK
+// =====================================
 
-if (themeSelect) {
+const sidebarLinks = document.querySelectorAll(".sidebar-link");
 
-    themeSelect.value = savedTheme || "light";
+const currentPage = window.location.pathname
+    .split("/")
+    .pop() || "settings.html";
 
-}
+sidebarLinks.forEach(link => {
+
+    const linkPage = link.getAttribute("href");
+
+    if (linkPage === currentPage) {
+
+        link.classList.add("active");
+
+    } else {
+
+        link.classList.remove("active");
+
+    }
+
+});
 
 
-// 5. LISTEN FOR THEME CHANGES
+// =====================================
+// CLOSE MENU AFTER CLICKING A LINK
+// =====================================
 
-if (themeSelect) {
+sidebarLinks.forEach(link => {
 
-    themeSelect.addEventListener("change", function () {
+    link.addEventListener("click", function () {
 
-        const selectedTheme = themeSelect.value;
+        sidebar.classList.remove("open");
 
-        applyTheme(selectedTheme);
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuIcon.classList.remove("fa-xmark");
+        menuIcon.classList.add("fa-bars");
 
     });
 
-}
+});

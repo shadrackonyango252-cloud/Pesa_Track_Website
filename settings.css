@@ -363,6 +363,14 @@ min-height: 0;
    13. MOBILE RESPONSIVENESS
 ========================================= */
 
+@media (max-width: 380px){
+      .logo h2{
+          display: none;
+      }
+      .personal-account{
+        display: none;
+      }
+}
 @media (max-width: 650px) {
 
     .top-navbar {
@@ -784,6 +792,18 @@ min-height: 0;
     color: #030247;
     transform: rotate(90deg);
 }
+#saveEmail {
+    background: #030247;
+
+    color: #ffffff;
+
+    border: none;
+}
+
+
+#saveEmail:hover {
+    background: #11a825;
+}
 /* PROFILE PICTURE PREVIEW */
 
 #profilePicturePreview {
@@ -820,6 +840,19 @@ min-height: 0;
     color: #030247;
     transform: rotate(90deg);
 }
+#savePassword {
+    background: #030247;
+
+    color: #ffffff;
+
+    border: none;
+}
+
+
+#savePassword:hover {
+    background: #11a825;
+}
+
 
 /* ACCOUNT SESSION ITEMS */
 
@@ -913,5 +946,114 @@ min-height: 0;
     .current-device {
         margin-left: 40px;
     }
+
+}
+/* =====================================
+   HAMBURGER MENU
+===================================== */
+
+.menu-toggle {
+    display: none;
+
+    background: transparent;
+    border: none;
+
+    color: var(--primary-color);
+    font-size: 25px;
+
+    cursor: pointer;
+}
+/* =====================================
+   RESPONSIVE SIDEBAR MENU
+===================================== */
+
+@media screen and (max-width: 650px) {
+
+    /* Show hamburger */
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Mobile layout */
+    .settings-layout {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: calc(100vh - 65px);
+        overflow: visible;
+    }
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+
+    padding-top: 0;
+    padding-bottom: 0;
+
+    visibility: hidden;
+
+    transition:
+        max-height 0.4s ease,
+        opacity 0.3s ease,
+        padding 0.4s ease,
+        visibility 0.4s ease;
+}
+
+/* SIDEBAR WHEN OPENED */
+.sidebar.open {
+    max-height: 350px;
+    opacity: 1;
+
+    padding-top: 15px;
+    padding-bottom: 15px;
+
+    visibility: visible;
+}
+    /* Vertical navigation */
+    .sidebar-menu {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+        width: 100%;
+    }
+
+    .sidebar-menu h3 {
+        display: block;
+        margin: 5px 12px 12px;
+    }
+
+    .sidebar-link {
+        width: 100%;
+        padding: 13px 15px;
+        margin-bottom: 5px;
+
+        display: flex;
+        align-items: center;
+
+        font-size: 14px;
+    }
+
+    .sidebar-link i {
+        font-size: 17px;
+    }
+
+    .sidebar-bottom {
+        width: 100%;
+        margin: 10px 0 0;
+    }
+
+    /* Main content */
+    .settings-content {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+        padding: 25px 15px;
+    }
+
 
 }

@@ -16,27 +16,33 @@
 </head>
 
 <body>
+<header class="top-navbar">
 
-    <!-- ================= TOP NAVBAR ================= -->
-    <header class="top-navbar">
+    <div class="logo">
+        <img src="logo.png" alt="PesaTrack Logo">
+        <h2>PesaTrack</h2>
+    </div>
 
-        <div class="logo">
-            <img src="logo.png" alt="PesaTrack Logo">
-            <h2>PesaTrack</h2>
-        </div>
+    <!-- HAMBURGER BUTTON -->
+    <button class="menu-toggle" id="menuToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
 
-       
-        <div class="personal-account">
-    <img src="images/default-profile.png"
-         alt="Profile Picture"
-         id="navbarProfilePicture">
+        <i class="fa-solid fa-bars"></i>
 
-    <span>Personal Account</span>
-</div>
+    </button>
 
-    </header>
+    <div class="personal-account">
 
+        <img src="images/default-profile.png"
+             alt=""
+             id="navbarProfilePicture">
 
+        <span>Personal Account</span>
+
+    </div>
+
+</header>
     <!-- ================= MAIN LAYOUT ================= -->
     <div class="settings-layout">
 
@@ -47,7 +53,7 @@
 
                 <h3>Main Menu</h3>
 
-                <a href="settings.html" class="sidebar-link active">
+                <a href="settings.html" class="sidebar-link">
                     <i class="fa-solid fa-gear"></i>
                     <span>Settings</span>
                 </a>

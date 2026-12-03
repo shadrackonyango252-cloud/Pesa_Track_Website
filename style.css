@@ -312,6 +312,51 @@ nav ul li a:hover{
     );
 }
 
+/* @media screen and (max-width: 992px) {
+
+    .guide-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+}
+
+/* MOBILE SCREENS */
+@media screen and (max-width: 600px) {
+
+    .howitworks-section {
+        padding: 45px 5%;
+    }
+
+    .guide-cards {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .demo-card {
+        width: 100%;
+        padding: 25px 20px;
+    }
+
+}
+
+/* VERY SMALL MOBILE SCREENS */
+/* @media screen and (max-width: 360px) {
+
+    .howitworks-section {
+        padding: 35px 15px;
+    }
+
+    .guide-cards {
+        gap: 15px;
+    }
+
+    .demo-card {
+        padding: 22px 15px;
+    }
+
+} */ 
+/* 
 @media screen and (max-width: 480px) {
 
     .howitworks-section {
@@ -338,7 +383,7 @@ nav ul li a:hover{
        .guide-cards {
         grid-template-columns: 1fr;
         gap:0;
-        flex-direction: column;
+         flex-direction: column;
     }
 
     .demo-card i {
@@ -351,9 +396,8 @@ nav ul li a:hover{
 
     .demo-card p:last-of-type {
         font-size: 12px;
-    }
+    } */
 
-}
 @media(max-width: 650px){
     .hero-section{
         display: flex;
@@ -371,6 +415,9 @@ nav ul li a:hover{
     }
     .guide-cards{
            gap: 2px;
+           flex-direction: column;
+           grid-template-columns: 1fr;
+           gap:0;
     }
     .hero-section p{
         font-size: 1.6rem;
@@ -1359,4 +1406,35 @@ css
         display: flex;
         
     }
+}
+/* HOW IT WORKS - MOBILE RESPONSIVENESS */
+
+@media screen and (max-width: 900px) {
+
+    .howitworks-section .guide-cards {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 20px;
+    }
+
+    .howitworks-section .demo-card {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        flex: none;
+    }
+       .hero-section {
+        height: auto;
+        min-height: auto;
+        padding: 30px 20px 40px;
+        margin: auto;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+
 }
